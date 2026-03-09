@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduler Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header" id="header">
+            <h1>CPU Scheduler Simulator</h1>
+            <p class="subtitle">Learn CPU Scheduling Algorithms through Interactive Simulation</p>
+        </header>
+
+        <!-- Game Controls Section -->
+        <div class="controls">
+            <div class="control-group">
+                <label for="algorithm-select">Scheduling Algorithm:</label>
+                <select id="algorithm-select">
+                    <option value="fcfs">FCFS (First-Come, First-Served)</option>
+                    <option value="sjf">SJF (Shortest Job First)</option>
+                    <option value="rr">Round Robin (Quantum = 2)</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="game-mode-select">Game Mode:</label>
+                <select id="game-mode-select">
+                    <option value="practice">Practice Mode</option>
+                    <option value="challenge">Challenge Mode</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <button id="generate-btn" class="btn btn-primary">Generate Processes</button>
+                <button id="start-btn" class="btn btn-success" disabled>Start Game</button>
+                <button id="restart-btn" class="btn btn-secondary" disabled>Restart</button>
+            </div>
+        </div>
+
+        <!-- Game Status Section -->
+        <div class="game-status">
+            <div class="status-card">
+                <h3>Score</h3>
+                <div class="status-value" id="score-display">0</div>
+            </div>
+            <div class="status-card">
+                <h3>Time</h3>
+                <div class="status-value" id="time-display">0</div>
+            </div>
+            <div class="status-card">
+                <h3>Timer</h3>
+                <div class="timer-container">
+                    <svg class="timer-circle" width="60" height="60">
+                        <circle class="timer-bg" cx="30" cy="30" r="25"></circle>
+                        <circle class="timer-progress" cx="30" cy="30" r="25"></circle>
+                    </svg>
+                    <div class="timer-text" id="timer-text">5</div>
+                </div>
+            </div>
+            <div class="status-card">
+                <h3>Accuracy</h3>
+                <div class="status-value" id="accuracy-display">0%</div>
+            </div>
+        </div>
+
+        <!-- Processes Table Section -->
+        <div class="section">
+            <h2>Generated Processes</h2>
+            <div class="table-container">
+                <table id="processes-table">
+                    <thead>
+                        <tr>
+                            <th>Process ID</th>
+                            <th>Arrival Time</th>
+                            <th>Burst Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="processes-body">
+                        <!-- Process rows will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Execution Area Section -->
+        <div class="section">
+            <h2>Execution Simulation</h2>
+            <div class="execution-area">
+                <!-- Ready Queue -->
+                <div class="queue-container">
+                    <h3>Ready Queue</h3>
+                    <div id="ready-queue" class="queue">
+                        <span class="empty-text">Queue is empty</span>
+                    </div>
+                </div>
+
+                <!-- Running Process -->
+                <div class="running-container">
+                    <h3>Currently Running</h3>
+                    <div id="running-process" class="running-process">
+                        <span class="empty-text">No process running</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gantt Chart -->
+            <div class="gantt-container">
+                <h3>Gantt Chart</h3>
+                <div id="gantt-chart" class="gantt-chart">
+                    <div class="gantt-timeline">
+                        <span class="time-label">Time: 0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Metrics Section -->
+        <div class="section">
+            <h2>Performance Metrics</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h4>Average Waiting Time</h4>
+                    <div class="metric-value" id="avg-waiting-time">-</div>
+                </div>
+                <div class="metric-card">
+                    <h4>Average Turnaround Time</h4>
+                    <div class="metric-value" id="avg-turnaround-time">-</div>
+                </div>
+                <div class="metric-card">
+                    <h4>Score</h4>
+                    <div class="metric-value" id="score">-</div>
+                </div>
+            </div>
+
+            <!-- Detailed Results Table -->
+            <div class="table-container">
+                <h3>Detailed Results</h3>
+                <table id="results-table">
+                    <thead>
+                        <tr>
+                            <th>Process ID</th>
+                            <th>Arrival Time</th>
+                            <th>Burst Time</th>
+                            <th>Waiting Time</th>
+                            <th>Turnaround Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-body">
+                        <!-- Results will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Element for Sound Effects -->
+    <audio id="process-sound" src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA="></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
